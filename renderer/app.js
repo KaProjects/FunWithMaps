@@ -41,7 +41,7 @@ let fogLayer = null;
 let labelsOn = true;
 let symbolLayers = [];   // [{ id, original }] captured fresh from each style
 let regionBorders = null;
-let regionsCache = null;   // parsed data/regions.json, fetched at most once
+let regionsCache = null;   // parsed map/regions.json, fetched at most once
 
 let revealMeters = 50000;
 let dotColour = DOT;
@@ -514,8 +514,9 @@ function countryFeatures(regions) {
 }
 
 /**
- * The region file is loaded for one purpose now: tracing administrative borders
- * onto the undiscovered ground. Nothing reveals by region any more.
+ * The region file traces administrative borders onto the undiscovered ground.
+ * Nothing reveals by region any more; the EUIV basemap reads the same file for
+ * its country shapes.
  */
 async function loadBorders() {
   if (regionBorders) return;

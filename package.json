@@ -24,7 +24,8 @@
       "preload.js",
       "parse.js",
       "renderer/**/*",
-      "data/**/*"
+      "data/**/*",
+      "map/**/*"
     ],
     "mac": {
       "target": [

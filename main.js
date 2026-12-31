@@ -111,11 +111,12 @@ ipcMain.handle('timeline:load', (_e, explicitPath) => {
   }
 });
 
-// Administrative boundaries, used only to trace borders onto the fog. Ships
-// with the app, so it resolves against the app path in both development and a
-// packaged build (asar reads transparently).
+// Administrative boundaries: borders traced onto the fog, and the EUIV
+// basemap's country shapes. Shipped with the app rather than user data, so it
+// resolves against the app path in both development and a packaged build
+// (asar reads transparently).
 ipcMain.handle('regions:load', () => {
-  const file = path.join(app.getAppPath(), 'data', 'regions.json');
+  const file = path.join(app.getAppPath(), 'map', 'regions.json');
   try {
     return JSON.parse(fs.readFileSync(file, 'utf8'));
   } catch (err) {

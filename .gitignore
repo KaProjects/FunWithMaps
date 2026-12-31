@@ -1,5 +1,4 @@
 node_modules/
 dist/
 Timeline.json
-data/*
-!data/regions.json
+data/
