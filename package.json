@@ -1,7 +1,7 @@
 {
   "name": "fun-with-maps",
   "productName": "Fun with Maps",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Plot your Google Maps Timeline export on your own map.",
   "main": "main.js",
   "scripts": {
