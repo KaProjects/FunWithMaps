@@ -20,13 +20,6 @@ it means the repo root. That is the only place the app looks.
 
 You can also drag a file onto the window or use *Open file…*.
 
-## Fixing up the data
-
-`data/exclusions.json` drops bad GPS fixes and `data/additions.json` adds visits Google
-missed. Both are optional and untracked: copy `data/exclusions.example.json` to
-`data/exclusions.json` (likewise for additions) and edit it. `Timeline.json` is never
-modified.
-
 ## Building
 
 Build on the platform you are targeting:
