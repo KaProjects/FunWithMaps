@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src blob:; child-src blob:; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src https://tiles.openfreemap.org" />
-  <title>Timeline Map</title>
+  <title>Fun with Maps</title>
   <link rel="stylesheet" href="vendor/maplibre-gl.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -14,7 +14,12 @@
   <div id="drag-bar"></div>
 
   <aside id="panel" hidden>
-    <h1>Timeline Map</h1>
+    <header class="panel-head">
+      <h1>Fun with Maps</h1>
+      <button id="toggle" class="toggle" title="Hide controls" aria-expanded="true">&laquo;</button>
+    </header>
+
+    <div class="panel-body">
     <p id="total" class="total"></p>
 
     <fieldset id="kinds">
@@ -23,18 +28,53 @@
     </fieldset>
 
     <label class="row">
+      <span>From</span>
+      <input id="year-from" type="range" min="2000" max="2100" step="1" value="2000" />
+      <output id="year-from-value" class="value">&mdash;</output>
+    </label>
+
+    <label class="row">
+      <span>To</span>
+      <input id="year-to" type="range" min="2000" max="2100" step="1" value="2100" />
+      <output id="year-to-value" class="value">&mdash;</output>
+    </label>
+
+    <label class="row">
       <span>Dot size</span>
       <input id="size" type="range" min="0.4" max="3" step="0.1" value="1" />
     </label>
 
+    <div class="row">
+      <span>Dot colour</span>
+      <input id="dot-colour" type="color" value="#ff3b30" />
+      <button id="dot-reset" class="mini" type="button" title="Back to red">Reset</button>
+    </div>
+
     <label class="row">
       <span>Basemap</span>
       <select id="basemap">
-        <option value="dark" selected>Dark</option>
+        <option value="dark">Dark</option>
         <option value="positron">Light</option>
-        <option value="liberty">Detailed</option>
+        <option value="liberty" selected>Detailed</option>
         <option value="bright">Bright</option>
+        <option value="aoe">AOE</option>
+        <option value="euiv">EUIV</option>
       </select>
+    </label>
+
+    <label class="row check">
+      <input id="labels" type="checkbox" checked />
+      <span>Place names</span>
+    </label>
+
+    <label class="row check">
+      <input id="fog" type="checkbox" />
+      <span>Terra incognita</span>
+    </label>
+    <label class="row" id="reveal-row" hidden>
+      <span>Reveal</span>
+      <input id="reveal" type="range" min="200" max="100000" step="200" value="20000" />
+      <output id="reveal-value" class="value">20 km</output>
     </label>
 
     <label class="row check">
@@ -49,6 +89,7 @@
     </div>
 
     <p id="status" class="status"></p>
+    </div>
   </aside>
 
   <div id="splash">
@@ -61,6 +102,8 @@
   </div>
 
   <script src="vendor/maplibre-gl.js"></script>
+  <script src="basemaps.js"></script>
+  <script src="fog.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
