@@ -1,0 +1,36 @@
+{
+  "_comment": "GPS fixes to ignore. Each entry drops any point within `radius` metres (default 500) -- a bad reading is usually a small scatter of points rather than a single one, so the radius has to cover the cluster, not just the coordinate you read off the map. Set `radius` on an individual entry to override. Timeline.json is never modified.",
+  "radius": 500,
+  "points": [
+    {
+      "lat": 40.0,
+      "lng": -30.0,
+      "note": "2020-01-01 visit, middle of the Atlantic -- a fix that cannot be real"
+    },
+    {
+      "lat": 41.0,
+      "lng": -29.0,
+      "note": "2020-01-01 path, straight line drawn between two real positions"
+    },
+    {
+      "lat": 42.0,
+      "lng": -28.0,
+      "radius": 2000,
+      "note": "2020-01-02 path, same line -- wider radius to cover the whole scatter"
+    }
+  ],
+  "flights": [
+    {
+      "date": "2020-02-03",
+      "from": {
+        "lat": 43.0,
+        "lng": -27.0
+      },
+      "to": {
+        "lat": 44.0,
+        "lng": -20.0
+      },
+      "note": "Example of a leg Google labelled FLYING that was really a drive: neither end is an airport and no such route exists. Matched on the date and both endpoints, so the dots at either end are kept."
+    }
+  ]
+}

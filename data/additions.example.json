@@ -1,0 +1,38 @@
+{
+  "_comment": "Visits Google failed to record, added at load. `kind` is one of visit, path, activity, raw; `time` is ISO 8601. Timeline.json is never modified.",
+  "points": [
+    {
+      "lat": 40.0,
+      "lng": -30.0,
+      "time": "2020-01-01T09:00:00+01:00",
+      "kind": "visit"
+    },
+    {
+      "lat": 40.1,
+      "lng": -29.9,
+      "time": "2020-01-01T09:30:00+01:00",
+      "kind": "visit"
+    },
+    {
+      "lat": 40.2,
+      "lng": -29.8,
+      "time": "2020-01-01T10:00:00+01:00",
+      "kind": "path"
+    }
+  ],
+  "flights": [
+    {
+      "from": {
+        "lat": 40.0,
+        "lng": -30.0
+      },
+      "to": {
+        "lat": 48.0,
+        "lng": -20.0
+      },
+      "start": "2020-01-02T08:00:00+01:00",
+      "end": "2020-01-02T10:15:00+01:00",
+      "note": "Example of a flight Google recorded nothing for. Added unfiltered: the thresholds that reject noise are not applied to these."
+    }
+  ]
+}
