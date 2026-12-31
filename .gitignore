@@ -1,6 +1,5 @@
 node_modules/
 dist/
 Timeline.json
-data/backups/
-data/exclusions.json
-data/additions.json
+data/*
+!data/regions.json
